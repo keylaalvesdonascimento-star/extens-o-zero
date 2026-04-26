@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+    <div id="app">
+        <!-- CABEÇALHO -->
+        <header>
+            <div class="header-main">
+                <span class="title">Meu Funil</span>
+                <span class="status-active">extensão ativa</span>
+            </div>
+            <button id="btn-add-lead" class="btn-add">+</button>
+        </header>
+
+        <!-- FILTRO DE PERÍODO -->
+        <div class="filter-section">
+            <div class="btn-group period-filters">
+                <button data-period="hoje" class="active">Hoje</button>
+                <button data-period="semana">Semana</button>
+                <button data-period="mes">Mês</button>
+            </div>
+        </div>
+
+        <!-- ESTATÍSTICAS -->
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-value" id="stat-total">0</span>
+                <span class="stat-label">Leads</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-value text-red" id="stat-parados">0</span>
+                <span class="stat-label">Parados</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-value text-green" id="stat-fechados">0</span>
+                <span class="stat-label">Fechados</span>
+            </div>
+        </div>
+
+        <!-- FILTRO POR ETIQUETA -->
+        <div class="tag-filters">
+            <button data-tag="todos" class="active">Todos</button>
+            <button data-tag="urgente">Urgente</button>
+            <button data-tag="semresp">Sem resposta</button>
+            <button data-tag="docsok">Docs OK</button>
+            <button data-tag="semdoc">Sem docs</button>
+        </div>
+
+        <!-- FILTRO POR REGIÃO -->
+        <div class="region-filter">
+            <select id="filter-region">
+                <option value="todas">Todas as regiões</option>
+                <option value="Caucaia">Caucaia</option>
+                <option value="Horizonte">Horizonte</option>
+                <option value="Messejana">Messejana</option>
+            </select>
+        </div>
+
+        <!-- LISTA DE LEADS -->
+        <div id="leads-list" class="leads-container">
+            <!-- Leads injetados via JS -->
+        </div>
+
+        <!-- RODAPÉ DO PAINEL -->
+        <footer>
+            <div class="footer-actions">
+                <select id="move-stage">
+                    <option value="" disabled selected>Mover para etapa...</option>
+                    <option value="novo">Novo contato</option>
+                    <option value="atend">Em atendimento</option>
+                    <option value="inter">Interessado</option>
+                    <option value="docs">Enviou docs</option>
+                    <option value="aprov">Aprovado</option>
+                    <option value="fech">Fechado</option>
+                </select>
+                <button id="btn-copy-phones" class="btn-copy">Copiar números filtrados</button>
+            </div>
+        </footer>
+
+        <!-- MODAL NOVO LEAD -->
+        <div id="modal-new-lead" class="modal">
+            <div class="modal-content">
+                <h3>Novo Lead</h3>
+                <input type="text" id="new-lead-name" placeholder="Nome">
+                <input type="text" id="new-lead-phone" placeholder="Telefone">
+                <select id="new-lead-origin">
+                    <option value="" disabled selected>Origem</option>
+                    <option value="OLX">OLX</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="Indicação">Indicação</option>
+                </select>
+                <select id="new-lead-region">
+                    <option value="" disabled selected>Região</option>
+                    <option value="Caucaia">Caucaia</option>
+                    <option value="Horizonte">Horizonte</option>
+                    <option value="Messejana">Messejana</option>
+                </select>
+                <div class="modal-buttons">
+                    <button id="save-lead" class="btn-save">Salvar</button>
+                    <button id="cancel-lead" class="btn-cancel">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="panel.js"></script>
+</body>
+</html>

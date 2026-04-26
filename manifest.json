@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Funil Corretor - CRM WhatsApp",
+  "version": "1.0",
+  "description": "Gestão de leads diretamente no WhatsApp Web",
+  "permissions": ["storage"],
+  "host_permissions": ["https://web.whatsapp.com/*"],
+  "action": {
+    "default_title": "Abrir Funil"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["panel.html", "panel.css", "panel.js"],
+      "matches": ["https://web.whatsapp.com/*"]
+    }
+  ]
+}

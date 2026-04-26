@@ -1,0 +1,6 @@
+{
+  "name": "Funil Corretor Chrome Extension",
+  "description": "Uma extensão completa para gestão de leads (CRM) integrada ao WhatsApp Web, com filtros por região, etiquetas e funil de vendas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
